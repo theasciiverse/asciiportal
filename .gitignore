@@ -4,3 +4,5 @@ build/
 /asciiportal
 /asciiportal-nosdl
 *.o
+/build/
+/stage-win/

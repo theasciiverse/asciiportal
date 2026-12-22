@@ -54,3 +54,29 @@ is upstream's, including all the levels and map packs.
 Upstream's LICENSE is the GPL, version 3; the source files carry Joe
 Larson's MIT-style notice. Map packs carry their own terms, e.g. Zugz's
 packs (`evil`, `Mechanist`) are CC BY-SA 2.0 (see their COPYING files).
+
+## Windows
+
+Windows x64 (`x86_64-pc-windows-gnu`) and ARM64 (`aarch64-pc-windows-gnu`),
+added 2026-12-22, built by `asciiverse/build-windows.sh` in MSYS2 with clang
+(UCRT64 on `windows-2025`, CLANGARM64 on `windows-11-arm`) and zipped with
+the program at the top. It draws in the Windows console through PDCurses
+3.9 (`asciiverse/win-pdcurses.sh`, pinned by its commit, linked in
+statically, so the program needs only Windows' own DLLs). Packaging files:
+
+- `asciiverse/win-compat.h`, included before every file: what the code
+  needs from POSIX and MinGW's C library does not have (`mkdir()` with a
+  mode, `drand48()`, `srandom()`, signal numbers Windows lacks, user ids).
+- `asciiverse/win/`: stand-ins for Unix-only headers (`pwd.h` answers with
+  the Windows user, `netinet/in.h` gives the byte-order calls).
+- `asciiverse/win-curses/`: PDCurses' `curses.h` with ncurses' names
+  (`<ncurses.h>`, a real `getch()`, `ESCDELAY`).
+
+Changes for it:
+
+- `src/ap_draw.cpp`: `convert_char()` builds PDCurses' `cchar_t`, which is
+  one number (character and attributes), where ncurses' is a struct.
+- Upstream's own Windows code does the rest: saves and custom maps in
+  `%APPDATA%\.asciiportal`, the map packs in `maps\` beside
+  `asciiportal.exe` (no start script on Windows). yaml-cpp 0.8.0 is built
+  from source with cmake and linked statically, as on the other systems.

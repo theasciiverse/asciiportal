@@ -142,12 +142,19 @@ const wchar_t cp437_to_unicode[256] = {
 
 // Converts a cp437 character to its unicode equivalent
 cchar_t convert_char(chtype character) {
+#ifdef PDCURSES
+  // Asciiverse: PDCurses' cchar_t is a chtype, the character and its
+  // attributes in one number (Windows build)
+  return (cchar_t)(cp437_to_unicode[character & 255] |
+                   (character & A_ATTRIBUTES & ~A_ALTCHARSET));
+#else
   cchar_t wch;
   wch.chars[1] = 0;
   wch.attr = character & A_ATTRIBUTES & ~WA_ALTCHARSET;
   wch.chars[0] = cp437_to_unicode[character & 255];
 
   return wch;
+#endif
 }
 #endif //NOSDL
 
