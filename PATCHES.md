@@ -79,4 +79,6 @@ Changes for it:
 - Upstream's own Windows code does the rest: saves and custom maps in
   `%APPDATA%\.asciiportal`, the map packs in `maps\` beside
   `asciiportal.exe` (no start script on Windows). yaml-cpp 0.8.0 is built
-  from source with cmake and linked statically, as on the other systems.
+  from source with cmake and linked statically, as on the other systems,
+  with `<cstdint>` included first: 0.8.0 uses `uint16_t` without it, and
+  GCC 15's libstdc++ (UCRT64's) no longer includes it by the way.
